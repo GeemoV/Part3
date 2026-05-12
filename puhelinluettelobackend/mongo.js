@@ -1,5 +1,5 @@
 const mongoose = require('mongoose')
-require('dns').setServers(['8.8.8.8', '1.1.1.1']);
+require('dns').setServers(['8.8.8.8', '1.1.1.1'])
 
 if (process.argv.length < 3) {
   console.log('give password as argument')
@@ -21,20 +21,20 @@ const Person = mongoose.model('Person', personSchema)
 
 if(process.argv.length === 3) {
   Person.find({}).then(result => {
-  result.forEach(person => {
-    console.log(person)
+    result.forEach(person => {
+      console.log(person)
+    })
+    mongoose.connection.close()
   })
-  mongoose.connection.close()
-})
 } else {
   const name = process.argv[3]
   const number = process.argv[4]
   const person = new Person({
-  name: name,
-  number: number,
+    name: name,
+    number: number,
   })
-  person.save().then(result => {
-  console.log('added ' + person.name + ' number ' + person.number + ' to phonebook')
-  mongoose.connection.close()
-})
+  person.save().then(() => {
+    console.log('added ' + person.name + ' number ' + person.number + ' to phonebook')
+    mongoose.connection.close()
+  })
 }

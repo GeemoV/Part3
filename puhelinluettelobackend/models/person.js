@@ -1,11 +1,11 @@
 const mongoose = require('mongoose')
 mongoose.set('strictQuery', false)
-require('dns').setServers(['8.8.8.8', '1.1.1.1']);
+require('dns').setServers(['8.8.8.8', '1.1.1.1'])
 const url = process.env.MONGODB_URI
 
 console.log('connecting to', url)
 mongoose.connect(url, { family: 4 })
-  .then(result => {
+  .then(() => {
     console.log('connected to MongoDB')
   })
   .catch((error) => {
